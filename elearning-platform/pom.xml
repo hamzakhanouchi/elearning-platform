@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.2.0</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>com.elearning</groupId>
+	<artifactId>elearning-platform</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>elearning-platform</name>
+	<description>Plateforme E-Learning JEE - Contrôle Spring Boot</description>
+
+	<properties>
+		<java.version>17</java.version>
+	</properties>
+
+	<dependencies>
+
+		<!-- ===== SPRING WEB (Spring MVC) =====
+             Sans Spring : on déclare manuellement chaque Servlet dans web.xml,
+             on implémente HttpServlet, on gère doGet/doPost, RequestDispatcher, etc.
+             Avec Spring Boot : @RestController + @RequestMapping suffisent.
+             Spring intègre automatiquement un DispatcherServlet (front controller).
+        -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<!-- ===== SPRING DATA JPA =====
+             Sans Spring : on configure manuellement EntityManagerFactory, DataSource,
+             on écrit des classes DAO avec des requêtes JPQL ou SQL (JDBC).
+             Avec Spring Data JPA : on étend JpaRepository et Spring génère
+             automatiquement les implémentations (save, findById, findAll, delete...).
+        -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+
+		<!-- ===== SPRING SECURITY =====
+             Sans Spring : on crée un filtre manuel (implements Filter),
+             on vérifie la session HTTP (HttpSession), on gère les rôles à la main
+             dans chaque Servlet avec des conditions if/else.
+             Avec Spring Security : on configure une SecurityFilterChain,
+             les filtres sont automatiquement appliqués à toutes les requêtes.
+        -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
+		<!-- ===== BASE DE DONNÉES H2 (en mémoire) =====
+             Alternative : MySQL, PostgreSQL avec leurs drivers respectifs.
+             H2 est pratique pour le développement/test : pas d'installation requise.
+             Sans Spring : on configure manuellement un DataSource JDBC.
+        -->
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- ===== LOMBOK =====
+             Génère automatiquement getters, setters, constructeurs, toString, etc.
+             Sans Lombok : on écrit tout à la main (boilerplate code).
+        -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>1.18.30</version>  <!-- ou dernière version -->
+			<scope>provided</scope>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- ===== JWT (JSON Web Token) =====
+             Pour l'authentification stateless.
+             Sans Spring Security + JWT : on utilise HttpSession côté serveur
+             et on stocke l'utilisateur en session (session.setAttribute("user", user)).
+             JWT permet une authentification sans état (stateless), mieux adapté aux API REST.
+        -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-api</artifactId>
+			<version>0.11.5</version>
+		</dependency>
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-impl</artifactId>
+			<version>0.11.5</version>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-jackson</artifactId>
+			<version>0.11.5</version>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- ===== APACHE PDFBOX (génération de certificats PDF) =====
+             Sans Spring : même bibliothèque, mais on devrait gérer manuellement
+             le flux de réponse HTTP (response.setContentType, OutputStream).
+             Avec Spring : on retourne un ResponseEntity<byte[]> proprement.
+        -->
+		<dependency>
+			<groupId>org.apache.pdfbox</groupId>
+			<artifactId>pdfbox</artifactId>
+			<version>3.0.1</version>
+		</dependency>
+
+		<!-- ===== DEVTOOLS =====
+             Redémarrage automatique pendant le développement.
+        -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- ===== TESTS =====
+             Spring Boot Test intègre JUnit 5, Mockito, etc.
+        -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
